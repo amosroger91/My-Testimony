@@ -238,11 +238,49 @@
       letter-spacing: .02em;
     }
 
+    .verse-band {
+      margin-top: 40px;
+      min-height: 70vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 96px 24px;
+      color: #fff;
+      background:
+        linear-gradient(rgba(10,10,14,.72), rgba(10,10,14,.78)),
+        url("images/collage.jpg") center / cover no-repeat;
+    }
+    .verse-band blockquote {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      max-width: 820px;
+      color: #fff;
+      font-style: normal;
+    }
+    .verse-band p {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(36px, 6vw, 64px);
+      line-height: 1.2;
+      margin: 0 0 24px;
+      text-shadow: 0 2px 24px rgba(0,0,0,.5);
+    }
+    .verse-band cite {
+      font-style: normal;
+      font-size: 14px;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.8);
+    }
+
     footer {
       text-align: center;
       font-size: 14px;
       color: var(--ink-soft);
-      padding: 24px 24px 64px;
+      padding: 40px 24px 64px;
     }
     footer a { color: var(--navy); }
 
@@ -438,6 +476,13 @@
     </div>
 
   </main>
+
+  <section class="verse-band" aria-label="Psalm 147:3">
+    <blockquote>
+      <p>“He heals the brokenhearted and binds up their wounds.”</p>
+      <cite>Psalm 147:3</cite>
+    </blockquote>
+  </section>
 
   <footer>
     If you’re thinking about ending your life, you can call or text <a href="tel:988">988</a> (Suicide &amp; Crisis Lifeline, US) any time, day or night.
