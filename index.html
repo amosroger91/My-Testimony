@@ -39,16 +39,26 @@
     /* ---------- Hero ---------- */
     .hero {
       position: relative;
-      min-height: 92vh;
+      min-height: 78vh;
       display: flex;
-      align-items: flex-end;
+      align-items: center;
       justify-content: center;
       text-align: center;
-      color: #fff;
+      color: var(--ink);
       background:
-        linear-gradient(to bottom, rgba(20,18,30,.25) 0%, rgba(20,18,30,.35) 45%, rgba(20,18,30,.88) 100%),
-        url("images/declaration.webp") center 35% / cover no-repeat;
-      padding: 0 24px 9vh;
+        radial-gradient(ellipse at 50% 30%, rgba(255,255,255,.75) 0%, rgba(255,255,255,0) 60%),
+        var(--paper);
+      border-bottom: 1px solid var(--rule);
+      padding: 80px 24px;
+    }
+
+    .hero-cross {
+      display: block;
+      width: 34px;
+      height: 52px;
+      margin: 0 auto 30px;
+      fill: var(--wood);
+      opacity: .8;
     }
 
     .hero-inner { max-width: 760px; }
@@ -57,7 +67,7 @@
       font-size: 13px;
       letter-spacing: .32em;
       text-transform: uppercase;
-      opacity: .85;
+      color: var(--wood);
       margin: 0 0 14px;
     }
 
@@ -68,6 +78,7 @@
       line-height: 1;
       margin: 0 0 22px;
       letter-spacing: .01em;
+      color: var(--navy);
     }
 
     .hero .lede {
@@ -77,13 +88,13 @@
       line-height: 1.4;
       margin: 0 auto;
       max-width: 560px;
-      opacity: .95;
+      color: var(--ink-soft);
     }
 
     .scroll-cue {
       display: inline-block;
-      margin-top: 36px;
-      color: #fff;
+      margin-top: 40px;
+      color: var(--navy);
       opacity: .7;
       text-decoration: none;
       font-size: 13px;
@@ -240,6 +251,7 @@
 
   <header class="hero">
     <div class="hero-inner">
+      <svg class="hero-cross" viewBox="0 0 34 52" aria-hidden="true"><rect x="14" y="0" width="6" height="52" rx="1"/><rect x="0" y="12" width="34" height="6" rx="1"/></svg>
       <p class="eyebrow">Baptized at The Well</p>
       <h1>My Testimony</h1>
       <p class="lede">God didn’t leave me in the pit. He sent a friend to my door, met me at the altar, and put a song back in my mouth.</p>
@@ -351,6 +363,11 @@
       <span class="num">IX</span>
       <h2>Still being written</h2>
       <p>This past week, after about eight months at The Well and five months of praise and worship alongside Isaac and Forrest, I was baptized and officially became a member of the church. This time I understood what I was declaring.</p>
+
+      <figure>
+        <img src="images/declaration.webp" alt="Standing in the baptistry beneath the cross before being baptized" loading="lazy">
+        <figcaption>Before going under the water.</figcaption>
+      </figure>
 
       <figure>
         <img src="images/baptism.webp" alt="Being lowered into the baptismal waters beneath a wooden cross draped in blue cloth" loading="lazy">
