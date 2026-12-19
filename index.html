@@ -4,82 +4,374 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>My Testimony</title>
+  <meta name="description" content="A testimony of how God met me in the pit, and didn't let go.">
+  <meta property="og:title" content="My Testimony">
+  <meta property="og:description" content="God didn't leave me there, and He won't leave you.">
+  <meta property="og:image" content="images/declaration.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --paper: #f7f2e9;
+      --paper-2: #efe7d8;
+      --ink: #2a2622;
+      --ink-soft: #5c544b;
+      --rule: #d9cdb8;
+      --navy: #26306b;
+      --wood: #8a5a2b;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
     body {
-      background-color: #121314;
-      color: #e8e8e8;
-      font-family: Georgia, serif;
-      font-size: 16px;
-      line-height: 1.8;
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 48px 24px;
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Source Serif 4", Georgia, serif;
+      font-size: 19px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
     }
 
-    h1 {
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
       text-align: center;
-      font-size: 28px;
-      margin-bottom: 40px;
-      color: #ffffff;
-      letter-spacing: 0.05em;
+      color: #fff;
+      background:
+        linear-gradient(to bottom, rgba(20,18,30,.25) 0%, rgba(20,18,30,.35) 45%, rgba(20,18,30,.88) 100%),
+        url("images/declaration.webp") center 35% / cover no-repeat;
+      padding: 0 24px 9vh;
     }
 
-    p {
-      margin-bottom: 1.4em;
+    .hero-inner { max-width: 760px; }
+
+    .eyebrow {
+      font-size: 13px;
+      letter-spacing: .32em;
+      text-transform: uppercase;
+      opacity: .85;
+      margin: 0 0 14px;
     }
 
-    .closing {
-      margin-top: 48px;
-      padding-top: 24px;
-      border-top: 1px solid #333;
+    .hero h1 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 600;
+      font-size: clamp(52px, 9vw, 96px);
+      line-height: 1;
+      margin: 0 0 22px;
+      letter-spacing: .01em;
+    }
+
+    .hero .lede {
+      font-family: "Cormorant Garamond", Georgia, serif;
       font-style: italic;
-      color: #cccccc;
+      font-size: clamp(22px, 3vw, 28px);
+      line-height: 1.4;
+      margin: 0 auto;
+      max-width: 560px;
+      opacity: .95;
+    }
+
+    .scroll-cue {
+      display: inline-block;
+      margin-top: 36px;
+      color: #fff;
+      opacity: .7;
+      text-decoration: none;
+      font-size: 13px;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+    }
+    .scroll-cue:hover { opacity: 1; }
+
+    /* ---------- Contents ---------- */
+    nav.toc {
+      max-width: 720px;
+      margin: 64px auto 0;
+      padding: 0 24px;
+      text-align: center;
+    }
+    nav.toc ol {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px 22px;
+      font-size: 15px;
+    }
+    nav.toc a {
+      color: var(--ink-soft);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+    nav.toc a:hover { color: var(--navy); border-bottom-color: var(--navy); }
+
+    /* ---------- Body ---------- */
+    main {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 24px 24px 40px;
+    }
+
+    section { padding-top: 56px; }
+
+    .num {
+      display: block;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 15px;
+      letter-spacing: .3em;
+      color: var(--wood);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    h2 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 600;
+      font-size: clamp(34px, 5vw, 44px);
+      line-height: 1.1;
+      color: var(--navy);
+      margin: 0 0 24px;
+    }
+
+    p { margin: 0 0 1.25em; }
+
+    section:first-of-type > p:first-of-type::first-letter {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      float: left;
+      font-size: 4.6em;
+      line-height: .8;
+      padding: 8px 10px 0 0;
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin: 56px 0 0;
+    }
+    .divider::before, .divider::after {
+      content: "";
+      height: 1px;
+      width: 80px;
+      background: var(--rule);
+    }
+    .divider svg { width: 14px; height: 20px; fill: var(--wood); opacity: .7; }
+
+    blockquote {
+      margin: 36px 0;
+      padding: 0 0 0 26px;
+      border-left: 3px solid var(--navy);
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 30px;
+      line-height: 1.3;
+      color: var(--navy);
+    }
+
+    figure { margin: 44px -40px; }
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 4px;
+      box-shadow: 0 18px 40px -18px rgba(40,30,20,.45);
+    }
+    figcaption {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 15px;
+      font-style: italic;
+      color: var(--ink-soft);
+    }
+
+    /* ---------- Closing ---------- */
+    .closing {
+      margin-top: 64px;
+      padding: 48px 32px;
+      background: var(--paper-2);
+      border-radius: 6px;
+      text-align: center;
+    }
+    .closing p {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 26px;
+      line-height: 1.45;
+    }
+    .closing .glory {
+      margin: 28px 0 0;
+      font-size: 34px;
+      font-weight: 600;
+      color: var(--navy);
+      letter-spacing: .02em;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 14px;
+      color: var(--ink-soft);
+      padding: 24px 24px 64px;
+    }
+    footer a { color: var(--navy); }
+
+    @media (max-width: 760px) {
+      body { font-size: 18px; }
+      figure { margin: 36px -24px; }
+      figure img { border-radius: 0; }
+      blockquote { font-size: 26px; }
+      .closing { margin-left: -8px; margin-right: -8px; padding: 36px 22px; }
     }
   </style>
 </head>
 <body>
 
-  <h1>My Testimony</h1>
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Baptized at The Well</p>
+      <h1>My Testimony</h1>
+      <p class="lede">God didn’t leave me in the pit. He sent a friend to my door, met me at the altar, and put a song back in my mouth.</p>
+      <a class="scroll-cue" href="#not-ready">Read my story ↓</a>
+    </div>
+  </header>
 
-  <p>I met my first wife when I was 19. We married when I was 21. We had a ceremony, friends came, and for a moment it felt like something real was beginning. But I wasn't ready to be a husband. I was immature, broken in ways I didn't yet understand, and I brought that brokenness into our home.</p>
+  <nav class="toc" aria-label="Contents">
+    <ol>
+      <li><a href="#not-ready">Not ready</a></li>
+      <li><a href="#what-i-built">What I built</a></li>
+      <li><a href="#came-apart">When it came apart</a></li>
+      <li><a href="#little-girl">The little girl who called me Dad</a></li>
+      <li><a href="#come-visit">“Just come visit my church”</a></li>
+      <li><a href="#monday-nights">Monday nights</a></li>
+      <li><a href="#the-altar">The altar</a></li>
+      <li><a href="#new-song">A new song</a></li>
+      <li><a href="#still-being-written">Still being written</a></li>
+    </ol>
+  </nav>
 
-  <p>When I first started my career at Walmart in Bentonvile Arkansas, it was 2016 and I was 21 years old. I joined as a Level 1 Field Support Technician, answering phones and helping employees troubleshoot issues. A few months in, thanks to a mentor I was lucky enough to be put in contact with, who I still call a friend to this day, I was given the ability to take on a couple automation projects, and I was asked to deliver a couple small PowerShell scripts. Eventually, leadership approached me with a project: Requesting me to build a web portal to handle ticket intake for the support desk after hours.</p>
+  <main>
 
-  <p>I said yes, even though I'd never written any Node.js, I learned on the spot via YouTube tutorials that I'd go home and study sometimes until mindnight. My friend helped a lot in showing me which rabbitholes to go down and I'd enthusiastically jump like my career, and by extension life, depended on it. When when we deployed it, it worked so well they asked me to make it permanent. That project grew into a self-service tool where users could log in, walk through a custom support flow, and have everything tracked and submitted automatically. I built an admin panel where support leads could change questions and logic without needing a developer. The tool saved the company over $100,000 in call volume reduction alone.</p>
+    <section id="not-ready">
+      <span class="num">I</span>
+      <h2>Not ready</h2>
+      <p>I was baptized as a child, but there was a time in my life when I walked away from my faith. Most of this story happens in that time.</p>
+      <p>I met my first wife when I was 19, and we married when I was 21. We had a ceremony, friends came, and for a moment it felt like something real was beginning. But I wasn’t ready to be a husband. I was immature, broken in ways I didn’t yet understand, and I brought that brokenness into our home.</p>
+      <p>It was in that relationship that I started smoking weed. We smoked together, and it became one of the ways we bonded. What started as something we shared became something I couldn’t put down. I carried that addiction for years, long after the marriage was over.</p>
+    </section>
 
-  <p>Leadership noticed and slow they built/allowed me to build a whole team around me. I trained developers who had never coded at all, who are still at Walmart to this day as full time software engineers. During this time I began to recieve job offers in other departments, but opted to stay, because like myself, my team were all being paid hourly and with job titles that didn't reflect what we were really doing. I knew that the product we were building was valuable and I wanted to see it to it's conclusion. Eventually our whole team was promoted into the Global Business Solutions division. Our job became building internal replacements for expensive third-party tools. One major win: I led the initial development of the app that replaced Mailchimp for Walmart saving them hundreds of thousands of dollars annually.</p>
+    <section id="what-i-built">
+      <span class="num">II</span>
+      <h2>What I built</h2>
+      <p>In 2016, at 21, I started at Walmart in Bentonville, Arkansas as a Level 1 Field Support Technician, answering phones and helping employees troubleshoot issues. A few months in, thanks to a mentor I still call a friend to this day, I got to take on a couple of small automation projects. Then leadership asked me to build a web portal to handle support tickets after hours.</p>
+      <p>I said yes, even though I’d never written any Node.js. I learned it from YouTube tutorials, sometimes studying at home until midnight. My friend showed me which rabbit holes to go down, and I jumped like my career, and by extension my life, depended on it.</p>
+      <p>It worked so well they asked me to make it permanent. It grew into a self-service tool that saved the company over $100,000 in call volume alone, and leadership let me build a whole team around it. I trained developers who had never coded before, and some of them are still software engineers at Walmart today. I had offers from other departments, but I stayed, because my team was being paid hourly under job titles that didn’t reflect what we were really doing, and I wanted to see it through. Eventually our whole team was promoted into Global Business Solutions, where I led the initial development of the app that replaced Mailchimp for Walmart.</p>
+      <blockquote>From the outside, I was winning. Programming was who I was.</blockquote>
+    </section>
 
-  <p>Then COVID hit. And everything changed.</p>
+    <section id="came-apart">
+      <span class="num">III</span>
+      <h2>When it came apart</h2>
+      <p>Then COVID hit, and everything changed.</p>
+      <p>My already weak marriage unraveled. I went through a divorce in the middle of a global pandemic, living alone in an unfamiliar city. I initiated the divorce, but when she left, I couldn’t blame her. I tried to move forward, but in truth I carried the weight of how I had treated her for years without ever fully facing it. It wasn’t until recently that I wrote her a letter, took full responsibility, and finally said the words I should have said a long time ago. I’m not proud of who I was then. But I’m grateful God didn’t leave me there.</p>
+      <p>After the split, I sometimes didn’t see another person for months. No conversations. No human connection. Just silence and screens. That level of isolation does things to you. My work started slipping, and I was ashamed of how far I was falling behind. Eventually I made the painful decision to quit and take a break to reset.</p>
+      <p>I found another programming job fairly quickly at a small company in Oklahoma City, but it was chaos: mismanaged, constantly overwhelming, no support. I got close to my manager, who always told me I was doing well, and that if anything ever came up, he’d have my back.</p>
+      <p>Then the layoffs started. Quiet at first, then targeted. I wasn’t the first to go, but I was one of them. The same manager who told me he’d protect me had hired his best friend and convinced the owner that, now that AI had come out, the two of them could handle it all.</p>
+      <p>During that time, one of my coworkers took his own life. He had kids. I will be honest: I had thoughts of ending mine, too.</p>
+    </section>
 
-  <p>My already weak marriage unraveled. I went through a divorce in the middle of a global pandemic, living alone in an unfamiliar city. When she left, I can't say I blamed her. I initiated the divorce and tried to move forward, but in truth I carried the weight of how I had treated her for years without ever fully facing it. It wasn't until recently that I wrote her a letter, took full responsibility, and finally said the words I should have said a long time ago. I'm not proud of who I was then. But I'm grateful God didn't leave me there. After the split, I sometimes didn't see another person for months. No conversations. No human connection. Just silence and screens. That level of isolation does things to you. I started slipping in my productivity, feeling ashamed of how far I was falling behind. Eventually I made the painful decision to quit and take a break to reset.</p>
+    <section id="little-girl">
+      <span class="num">IV</span>
+      <h2>The little girl who called me Dad</h2>
+      <p>While I was working in Oklahoma City, I met a woman, and we got married. She had a three-year-old daughter, and I became her dad. I loved that little girl. I was the only one working, and we were trying to build something stable on what I didn’t yet realize was a very shaky foundation.</p>
+      <p>Our marriage was not a safe one. There were moments, more than there should have been, where I was on the receiving end of things no person should have to endure from someone who is supposed to love them. I stayed longer than I should have. Part of it was love. Part of it was that I couldn’t imagine losing her daughter.</p>
+      <p>After a particularly violent night following Christmas of 2024, I finally understood that what I was living through wasn’t normal. I put my essentials in a U-Haul, left behind over 90% of everything I owned, and drove back to Arkansas with one eye completely swollen shut. I lived in my grandma’s garage. For two months I was so depressed I didn’t do anything. I was still in shock, and I didn’t know what to feel.</p>
+      <p>Then she reached out and apologized, and agreed to come to Arkansas. My family, understandably, didn’t want her living under their roof after what had happened. So, with nothing to my name, I moved us into the cheapest hotels we could find while we worked and saved for an apartment. One of them, on Towson Avenue in Fort Smith, had bed bugs and roaches the size of your hand.</p>
+      <p>I got a job at a call center on the bilingual team, taking calls mostly in Spanish. Spanish is my second language, and I had never even been recognized as bilingual professionally before, so it was extremely hard. But I was there for almost a year, and that job got us into an apartment.</p>
+      <p>Shortly after, I applied at a local IT company in Fort Smith. They told me they didn’t need a developer. I was persistent, rewrote my resume around my IT support experience, and the owner decided to give me a chance. Within weeks they were trusting me with automation projects, and then they offered me a full-time software development role. I had clawed my way back to the place I thought I had lost forever.</p>
+      <p>But at home, nothing had changed. She continued to hit me. I lied to my family and told them it was over. Eventually I drew a line. I told her that if it happened again, I was done, and I showed her the divorce papers I had drawn up so she could understand the weight behind the words. She wept. It felt like a turning point.</p>
+      <p>Not even a month later, it happened again. So I left. That December, she left the country, and her daughter went with her.</p>
+      <p>The hardest part wasn’t the marriage ending. I had made peace with that. The hardest part was losing the little girl I had raised for over half her life. For a while I tried to find a path that kept us connected across borders and oceans. There wasn’t one. When I finally accepted that, I had to grieve not just a marriage, but a child I loved and a future I had planned. When I see a little girl playing who looks like her, I still cry.</p>
+    </section>
 
-  <p>I found another programming job fairly quickly at a small company in Oklahoma City. But it was chaos mismanaged, constantly overwhelming, no support system. I got close to my manager, who always told me I was doing well. That if anything ever came up, he'd have my back.</p>
+    <div class="divider" aria-hidden="true"><svg viewBox="0 0 14 20"><rect x="5.5" y="0" width="3" height="20"/><rect x="0" y="5" width="14" height="3"/></svg></div>
 
-  <p>It was around this time I met a woman, and we got married. She had a three year old daughter, and I became her dad. I loved that little girl. Because she was an immigrant to the US, she couldn't work legally, as such I was the only one working, and we were trying to build something stable on what I didn't yet realize was a very shaky foundation.</p>
+    <section id="come-visit">
+      <span class="num">V</span>
+      <h2>“Bro, just come visit my church”</h2>
+      <p>That kind of fall changes you. Every character flaw I had ever buried came to the surface. They say most men die in their 20s and are buried in their 80s. I think I understand that now, not because I gave up, but because I know what it’s like to be dead inside while still breathing.</p>
+      <p>But even in that pit, God didn’t leave. He met me there, and He used video games and Discord to do it.</p>
+      <p>That’s how I reconnected with Forrest, an old childhood friend. He was one of the first people I ever talked to openly about all the questions I had about faith. Some of those questions were pretty charged, and Forrest took the brunt of every one of them. I was searching. I went to a Catholic church a few times, and I was considering an Orthodox one, when Forrest finally said, “Bro, just come visit my church.”</p>
+      <p>So I did. That church was The Well.</p>
+      <p>I went off and on at first. I’d love to say everything changed the day I walked in, but it didn’t. I wasn’t fully bought in to Christ. I was lukewarm, going through the motions.</p>
+      <p>Meanwhile, I was struggling to live without my little girl. I was depressed, just existing, and I had again considered ending my life. Some Sundays I didn’t make it to church at all. One of those Sundays, Forrest just showed up at my door and said, “Get ready, we’re going to church.”</p>
+      <blockquote>I needed that more than he realized.</blockquote>
+    </section>
 
-  <p>The layoffs started. Quiet at first, then targeted. I wasn't the first to go, but I was one of them. The same manager who told me he'd protect me had hired his best friend and convinced the owner the two of them could handle it all now that AI had come out, programmers would be obselete. One of my coworkers took his own life from the weight of the stress, he had kids.</p>
+    <section id="monday-nights">
+      <span class="num">VI</span>
+      <h2>Monday nights</h2>
+      <p>I knew I couldn’t keep living how I was living. I knew I needed therapy, but I didn’t have the money for it, and I couldn’t find a therapist I felt aligned with my beliefs. What I needed was a safe place to let the pain out and be prayed over.</p>
+      <p>So I asked Forrest to talk to Isaac, our preacher’s grandson, who I was just starting to get to know, about starting a men’s group for guys around our age.</p>
+      <p>It took a few weeks, but it happened. I was living at my shop, so I hosted it there. Every Monday the guys came over with pizza, Forrest taught a lesson he’d prepared, slideshow and all, and we’d end with a discussion. Those discussions were some of the most profound I think any of us have had in our adult lives. It was rare for a grown man to leave there without a wet face.</p>
+      <p>One night I let it all out. I told them I was at the point where I couldn’t keep going. We all cried, and they ministered to me.</p>
+    </section>
 
-  <p>I will be honest, during that time I thought about doing the same.</p>
+    <section id="the-altar">
+      <span class="num">VII</span>
+      <h2>The altar</h2>
+      <p>That went on for a few months, until one day I felt it in my soul. It was so strong that I was in tears all day. I needed to get to church, and I needed to go to the altar.</p>
+      <p>That day was unusual. Normally there was an open call and everyone came up at the same time. But that day Reta, Isaac’s grandma, asked that anyone who needed prayer come up, and they would pray over us. I knew I had to raise my hand.</p>
+      <p>I went up. They prayed over me. And I gave my life fully to Christ that day.</p>
+      <blockquote>My addiction to weed, the thing I had struggled with my whole adult life, was gone in an instant.</blockquote>
+      <p>I was filled with the Holy Spirit. For the first time, my relationship with Jesus was real and personal.</p>
+    </section>
 
-  <p>Our marriage was not a safe one. There were moments more than there should have been where I found myself on the receiving end of things no person should have to endure from someone who is supposed to love them. I stayed longer than I should have. Part of it was love. Part of it was that I couldn't imagine losing her daughter the little girl I had raised since she was three years old, who called me dad. I realized eventually that what I was going through wasn't normal and after a particurlarly violent event after Christmas 2024, I put all of my essentials into a U-Haul, left over 90% of the life, belongings, furniture that I owned behind and restarted back in Arkansas. I lived in my Grandmas garage and for two months I was so depressed I didn't do anything. I was still in shock emotionally, and didn't really know what to feel. Ester reached out and apologized and she agreed to come to Arkansas to live with me and my family, but my family refused. Understandably, they didn't want the woman who had sent me running to Arkasnas with a black eye that was completely swollen shut, living under the same roof as them.</p>
+    <section id="new-song">
+      <span class="num">VIII</span>
+      <h2>A new song</h2>
+      <p>After that, I began to take my faith and the church much more seriously, and I felt a strong calling to buy a guitar and learn to play. What I didn’t know was that Isaac had been praying for people to come along and do praise and worship with him.</p>
+      <p>I’ve always been a singer, but after I graduated high school I never shared it with anyone. My identity was programmer, not musician. Isaac took Forrest and me under his wing. He taught Forrest the bass, helped me finish learning the guitar, and encouraged me to sing and trust my voice.</p>
+      <p>More important than any of that, he taught me how to posture my heart toward Christ in worship. We talked about it constantly: how important it is to give our hearts to Him when we play. I have found so much joy and peace in worshiping Christ.</p>
+      <p>God kept giving me things I never expected. A friend and I co-founded WellSpring Studio, a 3D printing company built on faith. The shop where I was living at my lowest is the same place those men came every Monday to pray for me.</p>
+    </section>
 
-  <p>But this meant that I after having lost everything, and having nothing to my name, needed to come up with a game plan, so to support them we moved into hotels. The cheapest ones we could find that would allow us to work fast-food and save up for a down payment on an apartment. We found a place on Towson Avenu in Fort Smith called River Valley Inn. It was terrible. Roaches the size of your hand, bed bugs, sketchy people. I got a job working at a call center around this time, making about 19$ an hour. It was extremely hard for me because I was only paid so well because I was on the billingual team, taking calls mostly in pish. pish was a second language for me, and I'd never been even recognized as "billingual" professionally before, let alone worked in that kinda settings. I was there for almost a year, and through that job I was able to find a move-in special and get us into an apartment.</p>
+    <section id="still-being-written">
+      <span class="num">IX</span>
+      <h2>Still being written</h2>
+      <p>This past week, after about eight months at The Well and five months of praise and worship alongside Isaac and Forrest, I was baptized and officially became a member of the church. This time I understood what I was declaring.</p>
 
-  <p>Shortly after moving in, I was offered a position in IT with a local MSP in Fort Smith. They had first responded back saying that they didnt' have a need for a dev, but I was persistent and rewrote my resume to reflect my previous IT support experience, and the owner decided to give me a chance. Within weeks they were trusting me with automation projects. Then, after everything I had walked through, I was offered a full-time software development role. I clawed my way back to the place I thought I had lost forever.</p>
+      <figure>
+        <img src="images/baptism.webp" alt="Being lowered into the baptismal waters beneath a wooden cross draped in blue cloth" loading="lazy">
+        <figcaption>Buried with Him in baptism, raised to walk in newness of life.</figcaption>
+      </figure>
 
-  <p>We still fought quite a bit, and she continued to hit me. I lied to my family and told them it was over, but it didn't ever stop. I made a decision, and I drew a line eventually. I told her if it happened again, I was done. I showed her the divorce papers that I had drawn up, so she could understand the weight behind the words. She wept. It felt like a turning point.</p>
+      <p>Somewhere along the way, The Well became so much more than a church I attend. It became my family.</p>
+      <p>I made mistakes. I was broken. I hurt people, and I was hurt. I lost a career, two marriages, nearly everything I owned, and a little girl I will always love. There were days I didn’t want to be here anymore. But God never let go of me. He sent a friend to my door on a Sunday morning. He filled my shop with men who weren’t afraid to cry with me. He met me at the altar, and He put a song back in my mouth.</p>
+      <p>I’m not perfect, and I don’t have everything figured out. My baptism isn’t the end of a journey or a claim that I’ve arrived. It’s a public declaration of the new life I have in Christ. My testimony is still being written, and I know the Lord isn’t finished with me.</p>
+    </section>
 
-  <p>Then it happened again not even a month later.</p>
+    <div class="closing">
+      <p>If you’re in that pit right now, please don’t stay there alone. Tell somebody. Let them show up at your door. God didn’t leave me there, and He won’t leave you.</p>
+      <p class="glory">All glory to God.</p>
+    </div>
 
-  <p>I left. And the marriage ended. She made the decision to leave the country entirely, and in December she was gone.</p>
+  </main>
 
-  <p>The hardest part wasn't the marriage ending. I had made peace with that. The hardest part was losing her daughter, the little girl I had raised for over half her life. When I see a little girl playing, or one who looks like her, I still cry. For a while after, I was trying to figure out if there was a path forward that kept us connected, if somehow it could work across borders, across oceans, across everything that had broken. It couldn't. And when I finally accepted that, I had to grieve not just a marriage but a child I loved and a future I had planned.</p>
-
-  <p>That kind of fall changes you. Being beyond hopeless after having your life somewhat together is like falling off a cliff with no bottom. Every character flaw I had ever buried came to the surface. I was emotionally wrecked and spiritually empty. They say most men die in their 20s and are buried in their 80s I think I understand that now, not because I gave up, but because I felt what it's like to be dead inside while still breathing. To feel like the best parts of you are gone and all that's left is survival. But even in that pit, God didn't leave. He met me there. He connected me to an old friend from school, who brought me into a church and a community of guys I could actually do life with. Out of that friendship came something I never expected a business. My friend and I co-founded WellSpring Studio, a 3D printing company built on faith, with a storefront, a website, and a real LLC. We're looking to open our retail space to the public within the next few months, and I pray every day for what comes next.</p>
-
-  <div class="closing">
-    <p>I made mistakes. I was broken. I survived things that should have ended me and some things I didn't have words for until now. But God is moving. He didn't abandon me in that pit. He met me there, and He's been leading me out ever since. Now I'm praying. I'm battling my flesh. I'm picking up my cross. My life still isn't what it was but I have Him now, closer than ever before. Christ is King. And I'm learning to live like it.</p>
-  </div>
+  <footer>
+    If you’re thinking about ending your life, you can call or text <a href="tel:988">988</a> (Suicide &amp; Crisis Lifeline, US) any time, day or night.
+  </footer>
 
 </body>
 </html>
